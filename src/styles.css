@@ -1,0 +1,123 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-cyan-ink: var(--cyan-ink);
+  --color-magenta-ink: var(--magenta-ink);
+  --color-yellow-ink: var(--yellow-ink);
+  --color-whatsapp: var(--whatsapp);
+}
+
+:root {
+  --radius: 0.5rem;
+  /* Ink Spectrum palette */
+  --background: oklch(0.98 0.005 80);          /* #f5f3ee off-white */
+  --foreground: oklch(0.18 0 0);                /* near-black */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0 0);
+  --primary: oklch(0.6 0.22 27);                /* #e8332a signature red */
+  --primary-foreground: oklch(0.98 0.005 80);
+  --secondary: oklch(0.94 0.008 80);
+  --secondary-foreground: oklch(0.18 0 0);
+  --muted: oklch(0.94 0.008 80);
+  --muted-foreground: oklch(0.45 0.01 60);
+  --accent: oklch(0.55 0.22 260);               /* #1f6feb royal blue */
+  --accent-foreground: oklch(0.98 0.005 80);
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.98 0.005 80);
+  --border: oklch(0.88 0.008 80);
+  --input: oklch(0.88 0.008 80);
+  --ring: oklch(0.6 0.22 27);
+
+  --ink: oklch(0.15 0.005 270);                 /* deep ink black */
+  --ink-foreground: oklch(0.98 0.005 80);
+  --cyan-ink: oklch(0.7 0.18 220);
+  --magenta-ink: oklch(0.62 0.27 350);
+  --yellow-ink: oklch(0.88 0.18 95);
+  --whatsapp: oklch(0.65 0.18 150);
+}
+
+.dark {
+  --background: oklch(0.15 0.005 270);
+  --foreground: oklch(0.98 0.005 80);
+  --card: oklch(0.18 0.005 270);
+  --card-foreground: oklch(0.98 0.005 80);
+  --popover: oklch(0.18 0.005 270);
+  --popover-foreground: oklch(0.98 0.005 80);
+  --primary: oklch(0.65 0.22 27);
+  --primary-foreground: oklch(0.98 0.005 80);
+  --secondary: oklch(0.25 0.005 270);
+  --secondary-foreground: oklch(0.98 0.005 80);
+  --muted: oklch(0.25 0.005 270);
+  --muted-foreground: oklch(0.7 0.01 60);
+  --accent: oklch(0.6 0.22 260);
+  --accent-foreground: oklch(0.98 0.005 80);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.65 0.22 27);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .bg-ink { background-color: var(--ink); color: var(--ink-foreground); }
+  .text-ink { color: var(--ink); }
+  .ink-grain {
+    background-image:
+      radial-gradient(circle at 25% 30%, color-mix(in oklab, var(--primary) 8%, transparent) 0, transparent 40%),
+      radial-gradient(circle at 75% 70%, color-mix(in oklab, var(--accent) 8%, transparent) 0, transparent 45%);
+  }
+  .cmyk-stripe {
+    background: linear-gradient(90deg,
+      var(--cyan-ink) 0 25%,
+      var(--magenta-ink) 25% 50%,
+      var(--yellow-ink) 50% 75%,
+      var(--ink) 75% 100%);
+  }
+}
